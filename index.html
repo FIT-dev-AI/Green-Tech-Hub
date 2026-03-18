@@ -1,66 +1,203 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Green Tech Hub</title>
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Green Tech Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:#0a0f0d;color:#e8f0ea;line-height:1.7;overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:999;padding:1.1rem 2rem;display:flex;justify-content:space-between;align-items:center;background:rgba(10,15,13,0.85);backdrop-filter:blur(16px);border-bottom:1px solid rgba(82,183,120,0.12)}
+.logo{font-family:'Playfair Display',serif;font-size:1.35rem;color:#fff;font-weight:700}
+.logo span{color:#52b788}
+.nav-links{list-style:none;display:flex;gap:2rem}
+.nav-links a{color:rgba(255,255,255,0.65);text-decoration:none;font-size:0.9rem;font-weight:500;letter-spacing:0.04em;text-transform:uppercase;transition:color 0.25s}
+.nav-links a:hover{color:#52b788}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#050d07 0%,#0d2618 45%,#1a4a2e 100%)}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 60% 40%,rgba(52,183,120,0.12) 0%,transparent 70%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(52,183,120,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(52,183,120,0.04) 1px,transparent 1px);background-size:60px 60px}
+.hero-content{position:relative;text-align:center;padding:2rem;max-width:860px}
+.badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(52,183,120,0.1);border:1px solid rgba(52,183,120,0.3);color:#74c69d;font-size:0.78rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;padding:0.5rem 1.25rem;border-radius:50px;margin-bottom:2rem}
+.dot{width:6px;height:6px;background:#52b788;border-radius:50%;animation:pulse 2s infinite;display:inline-block}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.4)}}
+h1{font-family:'Playfair Display',serif;font-size:clamp(3rem,8vw,6rem);line-height:1.05;font-weight:900;color:#fff;margin-bottom:1.5rem;letter-spacing:-0.03em}
+h1 em{font-style:italic;color:#52b788;display:block}
+.hero-sub{font-size:1.15rem;color:rgba(255,255,255,0.55);max-width:520px;margin:0 auto 3rem;font-weight:300;line-height:1.8}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:#52b788;color:#0a1a10;padding:0.9rem 2.2rem;border-radius:50px;font-weight:600;font-size:0.95rem;text-decoration:none;transition:all 0.25s;display:inline-block}
+.btn-primary:hover{background:#74c69d;transform:translateY(-2px)}
+.btn-outline{background:transparent;color:#fff;padding:0.9rem 2.2rem;border-radius:50px;font-weight:500;font-size:0.95rem;text-decoration:none;border:1px solid rgba(255,255,255,0.25);transition:all 0.25s;display:inline-block}
+.btn-outline:hover{border-color:#52b788;color:#52b788}
+.scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.4rem;color:rgba(255,255,255,0.25);font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,rgba(82,183,120,0.6),transparent);animation:scrollAnim 1.8s infinite}
+@keyframes scrollAnim{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.stats{background:#0d1a12;border-top:1px solid rgba(82,183,120,0.1);border-bottom:1px solid rgba(82,183,120,0.1)}
+.stats-inner{max-width:1100px;margin:auto;padding:3rem 2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;text-align:center}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:700;color:#52b788;line-height:1}
+.stat-label{font-size:0.85rem;color:rgba(255,255,255,0.45);margin-top:0.4rem;text-transform:uppercase;letter-spacing:0.08em}
+.container{max-width:1100px;margin:auto;padding:0 2rem}
+.section-eyebrow{font-size:0.78rem;letter-spacing:0.2em;text-transform:uppercase;color:#52b788;font-weight:600;margin-bottom:1rem}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);color:#fff;font-weight:700;line-height:1.15;letter-spacing:-0.02em}
+.section-sub{color:rgba(255,255,255,0.5);font-size:1rem;margin-top:1rem;max-width:480px;font-weight:300}
+.solutions{padding:8rem 0;background:#0a0f0d}
+.sol-header{margin-bottom:4rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.card{background:#0d1a12;border:1px solid rgba(82,183,120,0.1);border-radius:20px;padding:2.5rem;transition:all 0.3s;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#52b788,transparent);opacity:0;transition:opacity 0.3s}
+.card:hover{border-color:rgba(82,183,120,0.3);transform:translateY(-6px)}
+.card:hover::before{opacity:1}
+.card-icon{width:52px;height:52px;background:rgba(52,183,120,0.1);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:1.5rem;border:1px solid rgba(82,183,120,0.15)}
+.card h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:#fff;margin-bottom:0.75rem;font-weight:700}
+.card p{color:rgba(255,255,255,0.5);font-size:0.93rem;line-height:1.75;margin-bottom:1.5rem}
+.card-tags{display:flex;flex-wrap:wrap;gap:0.5rem}
+.tag{background:rgba(52,183,120,0.08);color:#74c69d;font-size:0.78rem;font-weight:500;padding:0.3rem 0.8rem;border-radius:50px;border:1px solid rgba(52,183,120,0.15)}
+.contact-section{padding:8rem 0;background:#0d1a12}
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:6rem;align-items:start}
+.contact-details{margin-top:2.5rem;display:flex;flex-direction:column;gap:1rem}
+.contact-item{display:flex;align-items:center;gap:0.75rem;color:rgba(255,255,255,0.5);font-size:0.9rem}
+.contact-item-icon{width:36px;height:36px;background:rgba(52,183,120,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.form-wrap{background:#111f15;border:1px solid rgba(82,183,120,0.12);border-radius:24px;padding:2.5rem}
+.form-group{margin-bottom:1.5rem}
+.form-group label{display:block;font-size:0.85rem;font-weight:500;color:rgba(255,255,255,0.7);margin-bottom:0.6rem}
+.req{color:#52b788}
+.form-group input,.form-group textarea{width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(82,183,120,0.15);border-radius:12px;padding:0.85rem 1.1rem;font-family:'Inter',sans-serif;font-size:0.95rem;color:#fff;outline:none;transition:all 0.25s;resize:none}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(255,255,255,0.2)}
+.form-group input:focus,.form-group textarea:focus{border-color:#52b788;background:rgba(52,183,120,0.05)}
+.has-error input,.has-error textarea{border-color:#e76f51}
+.error-msg{display:none;font-size:0.8rem;color:#e76f51;margin-top:0.35rem}
+.has-error .error-msg{display:block}
+.btn-submit{width:100%;background:#52b788;color:#0a1a10;border:none;padding:1rem;border-radius:12px;font-family:'Inter',sans-serif;font-size:0.98rem;font-weight:600;cursor:pointer;transition:all 0.25s}
+.btn-submit:hover{background:#74c69d;transform:translateY(-1px)}
+.success-msg{display:none;text-align:center;margin-top:1.25rem;color:#52b788;font-size:0.93rem;background:rgba(52,183,120,0.08);border:1px solid rgba(52,183,120,0.2);border-radius:10px;padding:0.85rem}
+footer{background:#050d07;border-top:1px solid rgba(82,183,120,0.08);text-align:center;padding:2rem;color:rgba(255,255,255,0.2);font-size:0.82rem}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr;gap:3rem}.stats-inner{grid-template-columns:1fr}}
+@media(max-width:600px){.nav-links{display:none}.solutions,.contact-section{padding:5rem 0}.form-wrap{padding:1.75rem}}
+</style>
 </head>
 <body>
 
-  <header class="hero">
-    <div class="overlay">
-      <nav class="navbar">
-        <h1>Green Tech Hub</h1>
-        <ul>
-          <li><a href="#solutions">Giải pháp</a></li>
-          <li><a href="#contact">Liên hệ</a></li>
-        </ul>
-      </nav>
+<nav>
+  <div class="logo">🌿 Green<span>Tech Hub</span></div>
+  <ul class="nav-links">
+    <li><a href="#solutions">Solutions</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
 
-      <div class="hero-content">
-        <h2>Technology for a Greener Future</h2>
-        <p>Kết nối công nghệ với tương lai xanh và bền vững.</p>
-        <a href="#contact" class="btn">Liên hệ ngay</a>
-      </div>
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="badge"><span class="dot"></span> Sustainable Innovation</div>
+    <h1>Technology for a<em>Greener Future</em></h1>
+    <p class="hero-sub">We build smart, clean-tech solutions that protect our planet and power tomorrow's world.</p>
+    <div class="hero-btns">
+      <a href="#solutions" class="btn-primary">Explore Solutions</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
     </div>
-  </header>
+  </div>
+  <div class="scroll-hint">scroll<span class="scroll-line"></span></div>
+</section>
 
-  <section id="solutions" class="solutions">
-    <h2>Green Solutions</h2>
+<div class="stats">
+  <div class="stats-inner">
+    <div><div class="stat-num">40%</div><div class="stat-label">Water savings</div></div>
+    <div><div class="stat-num">3+</div><div class="stat-label">Green solutions</div></div>
+    <div><div class="stat-num">100%</div><div class="stat-label">Renewable focused</div></div>
+  </div>
+</div>
+
+<section class="solutions" id="solutions">
+  <div class="container">
+    <div class="sol-header">
+      <p class="section-eyebrow">What We Do</p>
+      <h2 class="section-title">Our Core Solutions</h2>
+      <p class="section-sub">Three pillars of green technology working together for a sustainable future.</p>
+    </div>
     <div class="cards">
       <div class="card">
+        <div class="card-icon">☀️</div>
         <h3>Solar Energy</h3>
-        <p>Giải pháp năng lượng mặt trời tiết kiệm và thân thiện môi trường.</p>
+        <p>Next-generation photovoltaic systems and smart grid integration delivering clean, renewable power at scale for homes and industries.</p>
+        <div class="card-tags"><span class="tag">Rooftop panels</span><span class="tag">AI forecasting</span><span class="tag">Battery storage</span></div>
       </div>
-
       <div class="card">
+        <div class="card-icon">♻️</div>
         <h3>Waste Management</h3>
-        <p>Quản lý rác thải thông minh giúp giảm ô nhiễm và tăng tái chế.</p>
+        <p>IoT-powered bin monitoring, automated sorting, and data-driven collection routes that slash landfill volumes and maximise recycling.</p>
+        <div class="card-tags"><span class="tag">IoT sensors</span><span class="tag">Auto sorting</span><span class="tag">Route optimisation</span></div>
       </div>
-
       <div class="card">
+        <div class="card-icon">💧</div>
         <h3>Smart Irrigation</h3>
-        <p>Hệ thống tưới tiêu thông minh tối ưu nguồn nước cho nông nghiệp.</p>
+        <p>Precision agriculture with soil moisture sensors and ML models delivering exactly the right water when and where crops need it.</p>
+        <div class="card-tags"><span class="tag">Soil sensing</span><span class="tag">Weather-adaptive</span><span class="tag">40% less water</span></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="contact" class="contact">
-    <h2>Đăng ký hợp tác</h2>
-    <form id="contactForm">
-      <input type="text" id="name" placeholder="Họ và tên">
-      <input type="email" id="email" placeholder="Email">
-      <textarea id="message" placeholder="Lời nhắn"></textarea>
-      <button type="submit">Gửi</button>
-      <p id="formMessage"></p>
-    </form>
-  </section>
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p class="section-eyebrow">Get In Touch</p>
+        <h2 class="section-title">Let's Build a Greener World</h2>
+        <p class="section-sub">Have a project in mind? Our team responds within 24 hours.</p>
+        <div class="contact-details">
+          <div class="contact-item"><div class="contact-item-icon">📧</div>hello@greentechhub.io</div>
+          <div class="contact-item"><div class="contact-item-icon">📍</div>Ho Chi Minh City, Vietnam</div>
+          <div class="contact-item"><div class="contact-item-icon">🌐</div>greentechhub.io</div>
+        </div>
+      </div>
+      <div class="form-wrap">
+        <form id="contactForm" novalidate>
+          <div class="form-group">
+            <label>Full Name <span class="req">*</span></label>
+            <input type="text" id="name" placeholder="Nguyen Van A"/>
+            <span class="error-msg" id="nameError">Please enter your full name.</span>
+          </div>
+          <div class="form-group">
+            <label>Email Address <span class="req">*</span></label>
+            <input type="email" id="email" placeholder="yourname@email.com"/>
+            <span class="error-msg" id="emailError">Please enter a valid email.</span>
+          </div>
+          <div class="form-group">
+            <label>Message <span class="req">*</span></label>
+            <textarea id="message" rows="5" placeholder="Tell us about your project..."></textarea>
+            <span class="error-msg" id="messageError">Please enter your message.</span>
+          </div>
+          <button type="submit" class="btn-submit">Send Message →</button>
+          <div class="success-msg" id="successMsg">✅ Message sent! We'll be in touch soon.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <footer>
-    <p>© 2026 Green Tech Hub</p>
-  </footer>
+<footer><p>© 2025 Green Tech Hub · GTH · All rights reserved.</p></footer>
 
-  <script src="js/script.js"></script>
+<script>
+"use strict";
+const form=document.getElementById("contactForm");
+const nameInput=document.getElementById("name");
+const emailInput=document.getElementById("email");
+const msgInput=document.getElementById("message");
+const successMsg=document.getElementById("successMsg");
+function isValidEmail(e){return/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.trim())}
+function setError(el,hasErr){const g=el.closest(".form-group");hasErr?g.classList.add("has-error"):g.classList.remove("has-error")}
+[nameInput,emailInput,msgInput].forEach(i=>{i.addEventListener("input",()=>{setError(i,false);successMsg.style.display="none"})});
+form.addEventListener("submit",function(e){
+  e.preventDefault();let ok=true;
+  if(!nameInput.value.trim()){setError(nameInput,true);ok=false}else{setError(nameInput,false)}
+  if(!emailInput.value.trim()){setError(emailInput,true);document.getElementById("emailError").textContent="Email is required.";ok=false}
+  else if(!isValidEmail(emailInput.value)){setError(emailInput,true);document.getElementById("emailError").textContent="Please enter a valid email.";ok=false}
+  else{setError(emailInput,false)}
+  if(!msgInput.value.trim()){setError(msgInput,true);ok=false}else{setError(msgInput,false)}
+  if(ok){form.reset();successMsg.style.display="block";setTimeout(()=>{successMsg.style.display="none"},5000)}
+});
+</script>
 </body>
 </html>
